@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Propuesta web Asesorías UA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#0f1f47;--azul:#2f6bff;--cielo:#e3ecff;--sol:#ffb017;--gris:#56658a;--linea:#e3e8f4;--blanco:#fff;--noche:#081026;
+--f:"Plus Jakarta Sans",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--blanco);color:var(--tinta);font:400 17px/1.6 var(--f);overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:500}h1 b{font-weight:800}
+h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:700;text-align:center;max-width:20ch;margin-inline:auto}
+h2 span{color:var(--azul)}
+h3{font-size:1.3rem;font-weight:700}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.caja{width:min(1140px,100% - 40px);margin-inline:auto}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 26px;border-radius:999px;font:700 1rem var(--f);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-azul,.btn-sol{background:var(--tinta);color:#fff;box-shadow:0 10px 24px #0f1f4733}
+.btn-sol{background:var(--sol);color:var(--tinta);box-shadow:0 10px 24px #ffb01755}
+.btn-borde{border-color:#c6d2ee;background:#fff;color:var(--tinta)}
+.btn-tinta{background:var(--azul);color:#fff}
+
+header{position:sticky;top:0;z-index:5;background:#fff}
+header .caja{display:flex;align-items:center;gap:28px;height:80px}
+.marca{margin-right:auto}.marca img{height:68px;mix-blend-mode:multiply;display:block}
+nav{display:flex;gap:28px}nav a{text-decoration:none;font-weight:500;font-size:.95rem}nav a:hover{color:var(--azul)}
+header .btn{padding:9px 20px;font-size:.92rem}
+
+.hero{margin:0 auto;width:min(1340px,100% - 24px);border-radius:32px;background:radial-gradient(60% 45% at 50% 0,#a9c3ff 0,transparent 70%),linear-gradient(#f5f8ff,var(--cielo));text-align:center;padding:72px 20px 0;overflow:hidden}
+.sello{display:inline-block;background:#fff;border-radius:999px;padding:6px 16px;font-size:.85rem;font-weight:700;box-shadow:0 4px 18px #2f6bff22;margin-bottom:28px}
+.sello i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sol);margin-right:8px}
+.hero h1{max-width:15ch;margin-inline:auto}
+.hero>p{max-width:56ch;margin:22px auto 30px;color:var(--gris);font-size:1.15rem}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.escena{perspective:1600px;max-width:940px;margin:64px auto 0;position:relative}
+.panel{background:#fff;border:1px solid var(--linea);border-radius:22px 22px 0 0;box-shadow:0 30px 70px #1d3f9930;padding:24px;text-align:left;display:grid;grid-template-columns:1fr 1.4fr;gap:18px;transform:rotateX(9deg);transform-origin:bottom}
+.ficha{border:1px solid var(--linea);border-radius:16px;padding:20px;background:#fff}
+.ficha small{color:var(--gris);font-weight:700;font-size:.82rem;display:block}
+.dias{font-size:4.6rem;font-weight:800;line-height:1;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.fecha{font-weight:700;font-size:.95rem}
+.tareas{list-style:none;display:grid;gap:10px;margin-top:12px}
+.tareas li{display:flex;gap:10px;align-items:center;border:1px solid var(--linea);border-radius:12px;padding:10px 14px;font-size:.95rem;font-weight:500}
+.tareas li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:#1fa971;color:#fff;display:grid;place-items:center;font-size:.75rem;flex:none}
+.tareas li.pend::before{content:"…";background:var(--sol);color:var(--tinta)}
+.globo{position:absolute;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px #1d3f9933;text-align:left;font-size:.92rem;max-width:250px;animation:flota 6s ease-in-out infinite}
+.globo b{display:block}
+.g1{right:-40px;top:-34px}.g2{left:-48px;bottom:70px;animation-delay:-3s}
+@keyframes flota{50%{transform:translateY(-10px)}}
+.rubros{display:flex;flex-wrap:wrap;gap:10px 36px;justify-content:center;padding:28px 0 0;color:var(--gris);font-weight:700;font-size:.95rem}
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:52px}
+.celda{grid-column:span 2;border:1px solid var(--linea);border-radius:24px;padding:28px;box-shadow:0 12px 34px #1d3f9912;display:flex;flex-direction:column;gap:14px;background:#fff}
+.celda.ancha{grid-column:span 3}
+.celda p{color:var(--gris);font-size:.98rem}
+.mini{background:linear-gradient(#f6f9ff,#edf2ff);border-radius:16px;padding:18px;display:grid;gap:8px;align-content:center;min-height:170px;margin-top:auto}
+.fila{background:#fff;border-radius:10px;padding:9px 14px;display:flex;justify-content:space-between;gap:10px;font-size:.88rem;font-weight:700;box-shadow:0 3px 10px #1d3f9914}
+.fila em{font-style:normal;color:#12805a}
+.barras{display:flex;align-items:flex-end;gap:8px;height:120px}
+.barras i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(var(--azul),#9db8ff)}
+
+.noche{background:var(--noche);color:#fff;position:relative;overflow:hidden;margin:0 12px;border-radius:32px}
+.noche::before{content:"";position:absolute;inset:-40% -20% 0;background:repeating-conic-gradient(from 0deg at 50% 0,#6f9bff14 0 3deg,transparent 3deg 11deg);-webkit-mask:radial-gradient(60% 70% at 50% 30%,#000,transparent);mask:radial-gradient(60% 70% at 50% 30%,#000,transparent)}
+.noche .caja{position:relative;text-align:center}
+.noche h2{font-size:clamp(2.2rem,5.4vw,4.2rem)}
+.noche h2 span{background:linear-gradient(90deg,#8fe3ff,#ffd27a,var(--sol));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:52px 0 40px;text-align:left;counter-reset:p}
+.pasos li{counter-increment:p;border:1px solid #ffffff1f;background:#ffffff0a;border-radius:20px;padding:24px}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--sol);color:var(--tinta);font-weight:800;margin-bottom:34px}
+.pasos p{color:#b6c2e0;font-size:.95rem;margin-top:8px}
+
+.intro{max-width:52ch;margin:14px auto 0;color:var(--gris);text-align:center}
+.pestanas{display:flex;flex-wrap:wrap;gap:4px;margin:34px auto 34px;width:fit-content;max-width:100%;justify-content:center;background:#eef2fc;border-radius:30px;padding:5px}
+.pestanas button{font:700 .95rem var(--f);padding:10px 22px;border-radius:999px;border:0;background:none;color:var(--tinta);cursor:pointer}
+.pestanas button[aria-selected=true]{background:#fff;box-shadow:0 4px 14px #1d3f9922}
+.planes{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}.planes[hidden]{display:none}
+.plan{flex:1 1 280px;max-width:366px;border:1px solid var(--linea);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:18px}
+.plan.destacado{border:2px solid var(--azul);background:linear-gradient(#eef3ff,#fff 55%);box-shadow:0 20px 50px #2f6bff22}
+.etiqueta{align-self:flex-start;background:var(--sol);border-radius:999px;padding:2px 12px;font-size:.78rem;font-weight:700}
+.precio{font-size:2.9rem;font-weight:800;line-height:1;letter-spacing:-.04em}.precio span{font-size:.95rem;font-weight:500;color:var(--gris);letter-spacing:0}
+.plan ul{list-style:none;display:grid;gap:9px;flex:1;align-content:start}
+.plan li{padding-left:28px;position:relative}.plan li::before{content:"✓";position:absolute;left:0;color:var(--azul);font-weight:800}
+.nota{font-size:.9rem;color:var(--gris)}
+
+.oficina{background:#f5f8ff}
+.oficina .caja{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.oficina h2{text-align:left;margin:0 0 24px}
+.oficina img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px}
+.ventajas{list-style:none;display:grid;gap:12px;margin-bottom:30px}
+.ventajas li{background:#fff;border-radius:16px;padding:16px 20px;color:var(--gris);box-shadow:0 8px 24px #1d3f9910}.ventajas b{display:block;color:var(--tinta)}
+
+.lista{max-width:760px;margin:40px auto 0}
+details{border:1px solid var(--linea);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700}details p{color:var(--gris);margin-top:10px}
+
+.contacto{padding:0 0 24px}
+.cierre{background:radial-gradient(70% 80% at 0 0,#8fb0ff,transparent 70%),var(--cielo);border-radius:32px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.cierre h2{text-align:left;margin:0}
+.datos{list-style:none;margin-top:24px;display:grid;gap:6px;font-weight:500}
+form{display:grid;gap:14px;background:#fff;border-radius:22px;padding:28px}
+label{display:grid;gap:6px;font-weight:700;font-size:.9rem}
+input,select{font:400 1rem var(--f);padding:13px 16px;border-radius:12px;border:1.5px solid var(--linea);background:#fff;color:var(--tinta);width:100%}
+footer{padding:28px 0 96px;color:var(--gris);font-size:.9rem}footer .caja{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.flota{position:fixed;right:18px;bottom:18px;z-index:6;background:#1f9d55;color:#fff;box-shadow:0 8px 24px #0004}
+
+.anima .revela{transform:translateY(28px);opacity:.01;transition:opacity .6s,transform .6s}
+.anima .revela.visto{opacity:1;transform:none}
+
+@media (max-width:1060px){.g1{right:0}.g2{left:0}}
+@media (max-width:860px){
+ nav,header .btn,.g2{display:none}
+ section{padding:64px 0}
+ .panel,.oficina .caja,.cierre{grid-template-columns:1fr}
+ .panel{transform:none}
+ .celda,.celda.ancha{grid-column:span 6}
+ .pasos{grid-template-columns:1fr 1fr}
+ .pasos li::before{margin-bottom:16px}
+ .cierre{padding:32px 20px}
+ .g1{position:static;margin:0 auto 14px}
+}
+@media (max-width:480px){.pasos{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.globo{animation:none}.btn{transition:none}}
+
+/* Identidad amarilla de la marca */
+:root{--azul:#c27c00;--cielo:#fff3d4}
+header{background:var(--sol)}
+header .marca img{height:74px;width:74px;object-fit:contain;mix-blend-mode:normal}
+nav a:hover{color:#fff}
+.btn-borde{background:transparent}
+.hero{background:radial-gradient(55% 60% at 85% 20%,#2b4478,transparent),#132444;color:#fff;margin-top:12px;padding:56px 20px 40px}
+.portada{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;text-align:left}
+.hero h1{margin:0;font-size:clamp(2.5rem,5.4vw,4.4rem)}
+.hero .portada p{margin:22px 0 30px;max-width:48ch;color:#c9d2e8;font-size:1.12rem}
+.portada .acciones{justify-content:flex-start}
+.portada .btn-borde{color:#fff;border-color:#ffffff66}
+.sello{color:var(--tinta)}
+.rota{display:block;color:var(--sol);min-height:2.2em}
+#palabra{display:inline-block;transition:opacity .35s,transform .35s}
+#palabra.sale{opacity:0;transform:translateY(-.4em)}
+.escena{margin:0;width:100%;aspect-ratio:1;max-width:520px;justify-self:center}
+.carrusel{position:absolute;inset:0;animation:flota 7s ease-in-out infinite}
+.carrusel img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.85) rotate(-6deg);transition:opacity .8s,transform .8s}
+.carrusel img.activa{opacity:1;transform:none}
+.escena .globo{color:var(--tinta)}
+.g1{right:0;top:6%}.g2{left:-10px;bottom:6%}
+.panel{max-width:940px;margin:40px auto 0;border-radius:22px;transform:none;color:var(--tinta)}
+.cinta{overflow:hidden;background:var(--sol);margin:28px 0 0;transform:rotate(-1.2deg) scale(1.02);padding:14px 0;font-weight:800;white-space:nowrap}
+.cinta div{display:flex;width:max-content;animation:corre 30s linear infinite}
+.cinta span::after{content:"★";margin:0 26px}
+@keyframes corre{to{transform:translateX(-50%)}}
+.foto{margin:-28px -28px 4px;height:230px;overflow:hidden;border-radius:24px 24px 0 0}
+.foto img,.oficina img,.post img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.foto:hover img,.post:hover img{transform:scale(1.07)}
+.celda,.plan,.pasos li{transition:opacity .6s,transform .35s,box-shadow .35s}
+.celda:hover,.plan:hover,.pasos li:hover,.anima .celda.visto:hover,.anima .pasos li.visto:hover{transform:translateY(-8px);box-shadow:0 26px 50px #13244426}
+.barras i{background:linear-gradient(var(--sol),#ffe0a0);transform-origin:bottom}
+.anima .celda .barras i{transform:scaleY(.08);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.anima .celda.visto .barras i{transform:none}
+.plan.destacado{border-color:var(--sol);background:linear-gradient(#fff6de,#fff 55%);box-shadow:0 20px 50px #ffb01733}
+.plan li::before{color:#c27c00}
+.noche h2 span{background:linear-gradient(90deg,#ffe6a8,var(--sol));-webkit-background-clip:text;background-clip:text}
+.oficina{background:#fff8e8}
+.cierre{background:var(--sol)}
+.cierre .btn-azul{background:var(--tinta)}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px;max-width:900px;margin-inline:auto}
+.post{display:block;aspect-ratio:4/5;overflow:hidden;border-radius:22px;background:#132444}
+@media (max-width:860px){
+ .portada{grid-template-columns:1fr;text-align:center}
+ .portada .acciones{justify-content:center}
+ .hero .portada p{margin-inline:auto}
+ .escena{max-width:360px}
+ .g1{position:absolute;margin:0}
+ .escena .g2{display:none}
+ .posts{grid-template-columns:1fr 1fr}.posts .post:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){.carrusel,.cinta div{animation:none}}
+</style>
+</head>
+<body>
+<div style="background:#fff;color:#132444;text-align:center;padding:8px 16px;font-weight:700;font-size:.85rem">Propuesta de diseño · No es el sitio oficial de Asesorías UA</div>
+<header><div class="caja">
+<a class="marca" href="#inicio"><img src="https://asesoriasua.cl/wp-content/uploads/2024/06/WhatsApp_Image_2025-02-09_at_5.09.47_PM-removebg-preview.png" alt="Asesorías UA"></a>
+<nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#empresa">Crear empresa</a><a href="#planes">Precios</a><a href="#preguntas">Preguntas</a></nav>
+<a class="btn btn-azul" href="#contacto">Contacto</a>
+</div></header>
+<main id="inicio">
+<div class="hero">
+ <div class="portada">
+  <div>
+   <span class="sello"><i></i>Contadores para pymes · Providencia, Santiago</span>
+   <h1>Nos encargamos de <b class="rota"><span id="palabra">tu contabilidad</span></b></h1>
+   <p>Impuestos, sueldos, creación de empresas y oficina virtual con un equipo que responde por WhatsApp. Planes desde $14.990 al mes.</p>
+   <div class="acciones"><a class="btn btn-sol" data-wa="Hola, quiero una asesoría gratuita.">Pedir asesoría gratuita</a><a class="btn btn-borde" href="#planes">Ver precios</a></div>
+  </div>
+  <div class="escena">
+   <div class="carrusel">
+    <img class="activa" src="https://asesoriasua.cl/wp-content/uploads/2025/02/WhatsApp_Image_2025-02-19_at_12.52.58_AM-removebg-preview.png" alt="Ilustración de contabilidad">
+    <img src="https://asesoriasua.cl/wp-content/uploads/2025/03/WhatsApp_Image_2025-02-27_at_11.38.46_PM-removebg-preview.png" alt="Ilustración de un equipo armando un rompecabezas">
+    <img src="https://asesoriasua.cl/wp-content/uploads/2025/02/WhatsApp_Image_2025-02-19_at_1.07.27_AM-removebg-preview.png" alt="Ilustración de asesoría legal">
+   </div>
+   <div class="globo g1"><b>Asesorías UA</b>Tu F29 quedó presentado.</div>
+   <div class="globo g2"><b>Liquidaciones listas</b>3 trabajadores · ejemplo</div>
+  </div>
+ </div>
+ <div class="panel">
+   <div class="ficha"><small>Próximo vencimiento F29</small><div class="dias" id="dias">20</div><div class="fecha" id="fecha">de cada mes</div></div>
+   <div class="ficha"><small>Tu mes, de un vistazo (ejemplo)</small><ul class="tareas"><li>Compras y ventas registradas</li><li>Imposiciones pagadas</li><li class="pend">Declaración F29 en revisión</li></ul></div>
+  </div>
+</div>
+<div class="cinta" aria-hidden="true"><div><span>Declaración F29</span><span>Remuneraciones</span><span>Inicio de actividades</span><span>Oficina virtual</span><span>Rectificatorias de IVA y renta</span><span>Creación de empresas</span><span>Declaración F29</span><span>Remuneraciones</span><span>Inicio de actividades</span><span>Oficina virtual</span><span>Rectificatorias de IVA y renta</span><span>Creación de empresas</span></div></div>
+
+<section id="servicios"><div class="caja">
+ <h2>Todo lo que tu empresa necesita, <span>en un solo equipo</span></h2>
+ <div class="bento">
+  <article class="celda ancha revela"><div class="foto"><img src="https://asesoriasua.cl/wp-content/uploads/2025/02/businesspeople-meeting-plan-analysis-graph-company-finance-strat-scaled-1-1024x1024.jpg" alt="Revisión de informes financieros" loading="lazy"></div><h3>Contabilidad mensual</h3><p>Declaración F29, registro de compras y ventas y asesoría.</p><div class="mini"><div class="fila">Registro de compras <em>Al día</em></div><div class="fila">Registro de ventas <em>Al día</em></div><div class="fila">F29 <em>Presentado</em></div></div></article>
+  <article class="celda ancha revela"><div class="foto"><img src="https://asesoriasua.cl/wp-content/uploads/2025/02/grand-parent-learning-use-digital-divice-scaled-1-1024x1024.jpg" alt="Dos personas trabajando en un computador" loading="lazy"></div><h3>Control de tus finanzas</h3><p>Claridad sobre ingresos, gastos y deudas para decidir mejor.</p><div class="mini"><div class="barras" role="img" aria-label="Gráfico de ejemplo"><i style="height:35%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:61%"></i><i style="height:57%"></i><i style="height:76%"></i><i style="height:92%"></i></div></div></article>
+  <article class="celda revela"><h3>Remuneraciones</h3><p>Sueldos, contratos y finiquitos.</p><div class="mini"><div class="fila">Liquidaciones <em>✓</em></div><div class="fila">Contratos <em>✓</em></div><div class="fila">Imposiciones <em>✓</em></div></div></article>
+  <article class="celda revela"><h3>Crear empresa</h3><p>De la constitución al inicio de actividades.</p><div class="mini"><div class="fila">Constitución <em>✓</em></div><div class="fila">Firma electrónica <em>✓</em></div><div class="fila">Inicio en el SII <em>✓</em></div></div></article>
+  <article class="celda revela"><h3>Oficina virtual</h3><p>Domicilio tributario en Providencia.</p><div class="mini"><div class="fila">Nueva Providencia 1881</div><div class="fila">Oficina 1201</div></div></article>
+ </div>
+</div></section>
+
+<section class="noche" id="empresa"><div class="caja">
+ <h2>Crea tu empresa <span>sin enredarte en trámites</span></h2>
+ <ol class="pasos">
+  <li class="revela"><h3>Asesoría</h3><p>Vemos qué tipo de empresa te conviene.</p></li>
+  <li class="revela"><h3>Constitución</h3><p>Preparamos los documentos en Empresa en un Día.</p></li>
+  <li class="revela"><h3>Firma y publicación</h3><p>Firma electrónica avanzada y Diario Oficial.</p></li>
+  <li class="revela"><h3>Inicio de actividades</h3><p>Quedas registrado en el SII para emitir boletas y facturas.</p></li>
+ </ol>
+ <a class="btn btn-sol" data-wa="Hola, quiero crear mi empresa. ¿Cómo partimos?">Empezar mi empresa</a>
+</div></section>
+
+<section id="planes"><div class="caja">
+ <h2>Precios claros, <span>a la vista desde el inicio</span></h2>
+ <p class="intro">Elige un plan y se abre WhatsApp con el mensaje ya escrito.</p>
+    <div class="pestanas" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="t-conta">Contabilidad</button>
+      <button role="tab" aria-selected="false" data-tab="t-crear">Crear empresa</button>
+      <button role="tab" aria-selected="false" data-tab="t-oficina">Oficina virtual</button>
+    </div>
+
+    <div class="planes" id="t-conta">
+      <article class="plan">
+        <h3>Sin movimiento</h3>
+        <div class="precio">$14.990 <span>al mes</span></div>
+        <ul><li>Declaración F29</li><li>Asesoría mensual</li></ul>
+        <a class="btn btn-borde" data-wa="Hola, me interesa el plan Sin movimiento ($14.990 al mes).">Quiero este plan</a>
+      </article>
+      <article class="plan destacado">
+        <span class="etiqueta">Para empresas que ya venden</span>
+        <h3>Contabilidad</h3>
+        <div class="precio">$24.990 <span>al mes</span></div>
+        <ul><li>Declaración F29</li><li>Asesoría contable mensual</li><li>Registro de compras y ventas</li><li>Registro contable</li></ul>
+        <a class="btn btn-sol" data-wa="Hola, me interesa el Plan de Contabilidad ($24.990 al mes).">Quiero este plan</a>
+      </article>
+      <article class="plan">
+        <h3>Remuneraciones</h3>
+        <div class="precio">$24.990 <span>al mes</span></div>
+        <ul><li>Liquidaciones de sueldo</li><li>Finiquitos</li><li>Contratos de trabajo</li><li>Pago de imposiciones</li></ul>
+        <p class="nota">Hasta 3 trabajadores.</p>
+        <a class="btn btn-borde" data-wa="Hola, me interesa el Plan de Remuneraciones ($24.990 al mes).">Quiero este plan</a>
+      </article>
+    </div>
+
+    <div class="planes" id="t-crear" hidden>
+      <article class="plan destacado">
+        <h3>Creación de empresa</h3>
+        <div class="precio">$39.990</div>
+        <ul><li>Inicio de actividades</li><li>Verificación de cumplimiento</li><li>Emisión de boletas y facturas</li></ul>
+        <a class="btn btn-sol" data-wa="Hola, quiero crear mi empresa (plan de $39.990).">Quiero este plan</a>
+      </article>
+    </div>
+
+    <div class="planes" id="t-oficina" hidden>
+      <article class="plan">
+        <h3>Trimestral</h3>
+        <div class="precio">$30.000</div>
+        <ul><li>Domicilio tributario y comercial por 3 meses</li></ul>
+        <a class="btn btn-borde" data-wa="Hola, me interesa la oficina virtual trimestral ($30.000).">Quiero este plan</a>
+      </article>
+      <article class="plan">
+        <h3>Semestral</h3>
+        <div class="precio">$50.000</div>
+        <ul><li>Domicilio tributario y comercial por 6 meses</li></ul>
+        <a class="btn btn-borde" data-wa="Hola, me interesa la oficina virtual semestral ($50.000).">Quiero este plan</a>
+      </article>
+      <article class="plan destacado">
+        <span class="etiqueta">Menor precio por mes</span>
+        <h3>Anual</h3>
+        <div class="precio">$70.000</div>
+        <ul><li>Domicilio tributario y comercial por 12 meses</li></ul>
+        <a class="btn btn-sol" data-wa="Hola, me interesa la oficina virtual anual ($70.000).">Quiero este plan</a>
+      </article>
+    </div>
+  </div>
+</div></section>
+
+<section class="oficina" id="oficina"><div class="caja">
+ <img src="https://asesoriasua.cl/wp-content/uploads/2025/02/gerente-explicando-estadisticas-marketing-videoconferencia-linea_482257-77663-1024x1024.jpg" alt="Reunión por videollamada" loading="lazy">
+ <div><h2>Una dirección en Providencia para tu empresa</h2>
+ <ul class="ventajas"><li><b>Domicilio tributario</b>Dirección comercial ante el SII, sin arrendar una oficina.</li><li><b>Correspondencia y teléfono</b>Atención y gestión de documentos.</li><li><b>Trabaja desde donde quieras</b>Espacios físicos temporales cuando los necesites.</li></ul>
+ <a class="btn btn-azul" data-wa="Hola, quiero información sobre la oficina virtual.">Consultar disponibilidad</a></div>
+</div></section>
+
+<section class="insta"><div class="caja"><h2>Síguenos en <span>Instagram</span></h2><p class="intro">@asesorias.ua</p><div class="posts"><a class="post revela" href="https://www.instagram.com/asesorias.ua/" target="_blank" rel="noopener"><img src="https://asesoriasua.cl/wp-content/uploads/sb-instagram-feed-images/741409347_17945425830233159_8944026121125667988_nfull.webp" alt="Publicación de Asesorías UA" loading="lazy"></a><a class="post revela" href="https://www.instagram.com/asesorias.ua/" target="_blank" rel="noopener"><img src="https://asesoriasua.cl/wp-content/uploads/sb-instagram-feed-images/722147545_17941197147233159_4120706623032764940_nfull.webp" alt="Publicación de Asesorías UA" loading="lazy"></a><a class="post revela" href="https://www.instagram.com/asesorias.ua/" target="_blank" rel="noopener"><img src="https://asesoriasua.cl/wp-content/uploads/sb-instagram-feed-images/741168907_17945425512233159_648122739365203086_nfull.webp" alt="Publicación de Asesorías UA" loading="lazy"></a></div></div></section>
+
+<section id="preguntas"><div class="caja">
+ <h2>Preguntas <span>frecuentes</span></h2>
+    <div class="lista">
+      <details><summary>Si no tuve ventas, ¿igual tengo que declarar?</summary><p>Si tienes inicio de actividades en primera categoría, normalmente debes presentar el F29 aunque sea sin movimiento. Para eso existe el plan de $14.990.</p></details>
+      <details><summary>¿Qué pasa si declaro fuera de plazo?</summary><p>El SII puede aplicar multas, reajustes e intereses. Mientras antes se regularice, mejor.</p></details>
+      <details><summary>¿Puedo cambiarme desde otro contador?</summary><p>Sí. Escríbenos y revisamos qué documentos y accesos hacen falta.</p></details>
+    </div>
+</div></section>
+
+<section class="contacto" id="contacto"><div class="caja cierre">
+ <div><h2>Conversemos sobre tu empresa</h2>
+ <ul class="datos"><li><a href="tel:+56933496689">+56 9 3349 6689</a></li><li><a href="mailto:contacto@asesoriasUA.cl">contacto@asesoriasUA.cl</a></li><li>Nueva Providencia 1881, oficina 1201</li><li><a href="https://www.instagram.com/asesorias.ua/" target="_blank" rel="noopener">Instagram @asesorias.ua</a></li></ul></div>
+    <form id="form">
+      <label for="nombre">Tu nombre<input id="nombre" required autocomplete="name"></label>
+      <label for="servicio">¿En qué te ayudamos?
+        <select id="servicio"><option>Contabilidad mensual</option><option>Remuneraciones</option><option>Crear una empresa</option><option>Oficina virtual</option><option>Problema con el SII</option></select>
+      </label>
+      <button class="btn btn-azul" type="submit">Enviar por WhatsApp</button>
+    </form>
+</div></section>
+</main>
+<footer><div class="caja"><span>© <span id="anio">2026</span> Asesorías UA</span><span><a href="https://www.sii.cl" target="_blank" rel="noopener">SII</a> · <a href="https://www.previred.com" target="_blank" rel="noopener">Previred</a></span></div></footer>
+<a class="btn flota" data-wa="Hola, tengo una consulta.">WhatsApp</a>
+<script>
+const wa = t => 'https://wa.me/56933496689?text=' + encodeURIComponent(t);
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+
+const tabs = document.querySelectorAll('[data-tab]');
+tabs.forEach(b => b.onclick = () => tabs.forEach(o => {
+  o.setAttribute('aria-selected', o === b);
+  document.getElementById(o.dataset.tab).hidden = o !== b;
+}));
+
+// Vence el día 20; si cae fin de semana pasa al lunes (no considera feriados)
+const hoy = new Date(); hoy.setHours(0,0,0,0);
+const vence = mes => { const d = new Date(hoy.getFullYear(), mes, 20); while (d.getDay() % 6 === 0) d.setDate(d.getDate() + 1); return d; };
+let f = vence(hoy.getMonth()); if (f < hoy) f = vence(hoy.getMonth() + 1);
+const n = Math.round((f - hoy) / 864e5);
+document.getElementById('dias').textContent = n === 0 ? 'Hoy' : n;
+document.getElementById('fecha').textContent = (n === 0 ? '' : (n === 1 ? 'día, el ' : 'días, el ')) + f.toLocaleDateString('es-CL', { weekday:'long', day:'numeric', month:'long' });
+document.getElementById('anio').textContent = hoy.getFullYear();
+
+document.getElementById('form').onsubmit = e => {
+  e.preventDefault();
+  window.open(wa(`Hola, soy ${document.getElementById('nombre').value}. Necesito ayuda con: ${document.getElementById('servicio').value}.`), '_blank', 'noopener');
+};
+</script>
+<script>
+// Aparición al bajar; solo oculta lo que aún está bajo la pantalla
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }));
+  document.querySelectorAll('.revela').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('visto'); else io.observe(el); });
+  document.documentElement.classList.add('anima');
+}
+</script>
+<script>
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const frases = ['tu contabilidad', 'tu declaración F29', 'tus remuneraciones', 'crear tu empresa', 'tu oficina virtual'];
+  const dibujos = document.querySelectorAll('.carrusel img'), palabra = document.getElementById('palabra');
+  let k = 0;
+  setInterval(() => {
+    k++;
+    palabra.classList.add('sale');
+    setTimeout(() => { palabra.textContent = frases[k % frases.length]; palabra.classList.remove('sale'); }, 350);
+    dibujos.forEach((d, i) => d.classList.toggle('activa', i === k % dibujos.length));
+  }, 3200);
+}
+</script>
+</body>
+</html>
